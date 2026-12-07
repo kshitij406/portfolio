@@ -50,3 +50,8 @@ reference.md
 
 # The public CV (phone number removed) ships with the site.
 !public/Kshitij_Jha_CV.pdf
+
+# Local AI-assistant config
+.claude/
+CLAUDE.md
+AGENTS.md
