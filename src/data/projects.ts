@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     tagline: "Rooftop solar calculator for Mauritius",
     kind: "Hackathon build, web app",
     category: "Hackathon",
-    role: "Code owner: database, API and the first map",
+    role: "Team lead: database, API and the first map",
     year: "2026",
     award: "Winner, Island Innovation Challenge 2026",
     stack: ["Oracle Autonomous Database", "PL/SQL", "Oracle Spatial", "ORDS", "APEX", "OCI Generative AI", "Leaflet"],
@@ -45,7 +45,7 @@ export const PROJECTS: Project[] = [
     story: [
       "Pick a house on a satellite map of Mauritius and see what solar panels would do for its electricity bill. It won the Island Innovation Challenge, a student hackathon run by Oracle Academy with Middlesex University Mauritius.",
       "Google's Solar API doesn't cover Mauritius, so this works it out inside an Oracle database instead: which building was clicked, how big its roof is, what size of system fits the household, and the battery the grid operator now requires.",
-      "A Middlesex team of four entered and pitched it. I worked with them as code owner: I built the database, the API and the first version of the map.",
+      "I led the team of five, and built the database, the API and the first version of the map.",
     ],
     points: [
       "Loaded 75,025 OpenStreetMap building outlines into Oracle Spatial, so one click finds the roof and measures it.",

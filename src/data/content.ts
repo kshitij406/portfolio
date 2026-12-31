@@ -79,7 +79,7 @@ export const RECOGNITION = [
   {
     title: "Island Innovation Challenge 2026",
     result: "Winner",
-    detail: "December 2026. Oracle Academy and Middlesex Mauritius. Code owner on Sunny Side Up, entered by a team of four.",
+    detail: "December 2026. Oracle Academy and Middlesex Mauritius. Led the team of five that built Sunny Side Up.",
   },
   {
     title: "Huawei Tech Arena UK 2026",
