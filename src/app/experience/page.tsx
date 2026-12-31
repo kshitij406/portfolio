@@ -3,9 +3,15 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
 import { EXPERIENCE } from "@/data/content";
+import { pageMeta } from "@/lib/seo";
 import { project } from "@/data/projects";
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = pageMeta({
+  path: "/experience",
+  title: "Software developer internships and experience",
+  description:
+    "Two software developer internships in SQL Server, C#, Next.js and React Native, and Black Reef, the software studio in Mauritius that Kshitij Jha co-founded.",
+});
 
 export default function Experience() {
   return (

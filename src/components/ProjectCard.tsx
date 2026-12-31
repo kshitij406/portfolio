@@ -24,7 +24,7 @@ export default function ProjectCard({ p, i }: { p: Project; i: number }) {
       </span>
       <span className="pcard-img">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt="" loading="lazy" decoding="async" />
+        <img src={p.image} alt={p.tagline} loading="lazy" decoding="async" />
       </span>
       <span className="pcard-foot">
         <span className="pcard-name">{p.name}</span>

@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
 import CopyEmail from "@/components/CopyEmail";
+import { pageMeta } from "@/lib/seo";
 import { LINKS, PROFILE } from "@/data/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
+  title: "Contact, for placements and projects",
+  description:
+    "Email Kshitij Jha about a 12-month software engineering placement in the UK from July 2027, or a website or app project in the UK or Mauritius.",
+});
 
 // Big, full-width rows: every way to reach me, each one a single click.
 const ROUTES = [

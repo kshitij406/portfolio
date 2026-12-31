@@ -11,7 +11,7 @@ import { PROJECTS } from "@/data/projects";
 
 
 // Where each recognition note is pinned, and how it leans.
-const NOTE_TILT = [-4, 3, -2, 4, -3];
+const NOTE_TILT = [-4, 3, -2, 4, -3, 2, -2];
 
 // The big icon for each service row, in SERVICES order.
 const SERVICE_ICON: GlyphName[] = ["server", "browser", "database", "phone", "spark", "cloud"];
@@ -44,7 +44,7 @@ export default function Home() {
         </h1>
 
         <p className="hero-tag">
-          CS at the University of Kent.
+          Computer Science at the University of Kent.
           <br />
           CEO and co-founder of Black Reef.
         </p>
@@ -69,7 +69,7 @@ export default function Home() {
           <p className="sec-lede">
             I&rsquo;m Kshitij, a Computer Science student at Kent and CEO of Black Reef, a five&#8209;person software
             studio. I build software people actually use, from the database to the screen, and I&rsquo;m looking for a
-            12&#8209;month placement from July 2027.
+            12&#8209;month software engineering placement in the UK from July 2027.
           </p>
           <div className="sec-cta">
             <a href={`mailto:${PROFILE.email}`} className="btn">
@@ -101,7 +101,7 @@ export default function Home() {
             <Sticker tone="yellow" tilt={-9} className="sec-tag">
               Projects
             </Sticker>
-            Ten projects,
+            Fifteen projects,
             <br />
             start to finish
           </h2>
@@ -159,9 +159,9 @@ export default function Home() {
             <Sticker tone="lime" tilt={-8} className="sec-tag">
               Recognition
             </Sticker>
-            Three hackathons,
+            Five hackathons,
             <br />
-            three awards
+            four awards
           </h2>
         </div>
         <ul className="notes rv-list">

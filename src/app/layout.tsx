@@ -5,6 +5,9 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import Dock from "@/components/Dock";
 import Reveal from "@/components/Reveal";
+import Tactile from "@/components/Tactile";
+import JsonLd from "@/components/JsonLd";
+import { PERSON, SITE, WEBSITE, pageMeta } from "@/lib/seo";
 import "./globals.css";
 import "./demos.css";
 
@@ -31,20 +34,15 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description =
-  "Kshitij Jha builds things people actually use. Computer Science at the University of Kent, CEO and co-founder of Black Reef. Two internships, three hackathon awards, and a habit of finding the bug nobody noticed.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kshitijj.me"),
-  title: { default: "Kshitij Jha, software developer", template: "%s | Kshitij Jha" },
-  description,
-  openGraph: {
-    title: "Kshitij Jha, software developer",
-    description,
-    type: "profile",
-    locale: "en_GB",
-  },
-  twitter: { card: "summary_large_image", title: "Kshitij Jha", description },
+  metadataBase: new URL(SITE),
+  ...pageMeta({
+    path: "/",
+    title: "Kshitij Jha, software developer in the UK and Mauritius",
+    description:
+      "Computer Science student at the University of Kent looking for a 12-month software engineering placement from July 2027. Hackathon winner, co-founder of Black Reef.",
+  }),
+  title: { default: "Kshitij Jha, software developer in the UK and Mauritius", template: "%s | Kshitij Jha" },
 };
 
 export const viewport: Viewport = {
@@ -56,12 +54,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       {/* Extensions like Grammarly stamp attributes on <body> before hydration. */}
       <body suppressHydrationWarning>
+        <JsonLd data={PERSON} />
+        <JsonLd data={WEBSITE} />
         <AnomalyProvider>
           <SmoothScroll />
           <Header />
           {children}
           <Dock />
           <Reveal />
+          <Tactile />
         </AnomalyProvider>
       </body>
     </html>

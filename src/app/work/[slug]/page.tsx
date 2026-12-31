@@ -10,6 +10,8 @@ import VesselMap from "@/components/VesselMap";
 import PunchDemo from "@/components/PunchDemo";
 import Deadlock from "@/components/Deadlock";
 import { LiveSite, PlayGame } from "@/components/Demos";
+import JsonLd from "@/components/JsonLd";
+import { PERSON_ID, SITE, pageMeta, summary } from "@/lib/seo";
 import { PROJECTS, nextProject, project } from "@/data/projects";
 
 type Demo = { title: string; note?: string; node: React.ReactNode };
@@ -65,7 +67,9 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const p = project((await params).slug);
-  return p ? { title: p.name, description: p.story[0] } : {};
+  return p
+    ? pageMeta({ path: `/work/${p.slug}`, title: `${p.name} | ${p.tagline}`, description: summary(p.story[0]), image: p.image })
+    : {};
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {
@@ -77,6 +81,28 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <main className="page">
+      <JsonLd
+        data={{
+          "@type": "CreativeWork",
+          name: p.name,
+          headline: p.tagline,
+          description: p.story[0],
+          url: `${SITE}/work/${p.slug}`,
+          image: `${SITE}${p.image}`,
+          keywords: p.stack?.join(", "),
+          award: p.award,
+          contributor: { "@id": PERSON_ID },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Work", item: `${SITE}/work` },
+            { "@type": "ListItem", position: 2, name: p.name, item: `${SITE}/work/${p.slug}` },
+          ],
+        }}
+      />
         <Link href="/work" className="back">
           <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
             <path d="M7.5 2.5 4 6l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
@@ -142,7 +168,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <div className="proj-media">
             <figure>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={p.illustration ? `Illustration of ${p.name}` : `${p.name}`} />
+              <img src={p.image} alt={`${p.name}: ${p.tagline}`} />
               {p.illustration && <figcaption>Illustration, drawn for this page.</figcaption>}
             </figure>
             {p.points && (

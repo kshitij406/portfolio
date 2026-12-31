@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { project } from "@/data/projects";
 
-// Award winners first, then the two biggest builds.
-const ITEMS = ["travelio", "fraudlens", "bluenet", "blackreef", "smarterp"].map((s) => project(s)!);
+// Award winners first, then the studio.
+const ITEMS = ["sunny", "travelio", "fraudlens", "bluenet", "blackreef"].map((s) => project(s)!);
 const N = ITEMS.length;
 const AUTO_MS = 4500;
 const SWIPE_PX = 70;

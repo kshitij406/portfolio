@@ -20,6 +20,30 @@ export const LINKS = [
 
 export const SMALLER = [
   {
+    name: "Computer Science resources",
+    what: "Notes, labs and links for first-year Computer Science students at Middlesex University.",
+    lang: "Guide",
+    href: "https://github.com/kshitij406/CSTMDX",
+  },
+  {
+    name: "career-bot",
+    what: "Watches job boards for UK placements, scores each one against a CV and posts the good ones to Discord.",
+    lang: "Python",
+    href: "https://github.com/kshitij406/career-bot",
+  },
+  {
+    name: "research-agent",
+    what: "Builds a checklist for any topic with local models, then shows what changed since last time.",
+    lang: "Python",
+    href: "https://github.com/kshitij406/research-agent",
+  },
+  {
+    name: "Metals trading bot",
+    what: "Trades gold, silver and copper on a demo account, with backtests to keep it honest.",
+    lang: "Python",
+    href: "https://github.com/kshitij406/capital.com-metal-trading-bot",
+  },
+  {
     name: "VendingMachine",
     what: "Tkinter GUI, multithreaded socket server, SQLite, live USD/GBP/INR/MUR conversion.",
     lang: "Python",
@@ -52,6 +76,16 @@ export const SMALLER = [
 ];
 
 export const RECOGNITION = [
+  {
+    title: "Island Innovation Challenge 2026",
+    result: "Winner",
+    detail: "December 2026. Oracle Academy and Middlesex Mauritius. Code owner on Sunny Side Up, entered by a team of four.",
+  },
+  {
+    title: "Huawei Tech Arena UK 2026",
+    result: "Finalist",
+    detail: "December 2026. 5th of 10 finalists, team of two. Built an AI agent that survives a 48-month career.",
+  },
   {
     title: "Life Powered by Tech 2026",
     result: "Winner",
@@ -125,7 +159,7 @@ export const SKILLS = [
   { group: "Languages", items: ["Python", "Java", "SQL", "C#", "TypeScript", "JavaScript", "Go"] },
   { group: "Backend and data", items: [".NET 8", "ASP.NET MVC", "Node.js", "REST APIs", "SQL Server", "SAP HANA", "Dapper", "Prisma", "SQLite"] },
   { group: "Frontend", items: ["Next.js", "React", "React Native"] },
-  { group: "Infrastructure", items: ["Docker", "Azure", "IIS", "Linux", "GitHub Actions", "Tailscale"] },
+  { group: "Infrastructure", items: ["Docker", "IIS", "Linux", "GitHub Actions", "Tailscale"] },
 ];
 
 export const JOURNEY = [
@@ -139,7 +173,7 @@ export const JOURNEY = [
     place: "Mauritius",
     country: "Indian Ocean",
     title: "Where it got serious",
-    body: "First year of Computer Science at Middlesex, with a First in every graded module. Two hackathon teams, two awards, and my first paying clients.",
+    body: "First year of Computer Science at Middlesex, with a First in every graded module. The first hackathon wins, and my first paying clients.",
   },
   {
     place: "Canterbury",
@@ -237,7 +271,7 @@ export const EXPERIENCE = [
     place: "Dar es Salaam",
     period: "Jan to Mar 2026",
     project: "fleet",
-    lede: "My first codebase with somebody else's money on it. I built a fleet management system on my own: around 40 endpoints in C# with Dapper against SAP HANA, the schema behind them, and the React Native app on top.",
+    lede: "My first codebase with somebody else's money on it. A fleet management system: I worked on the existing C# API, around 40 endpoints with Dapper against SAP HANA, then built the React Native app on top.",
     points: [
       "Assets, drivers, fuel logs, service schedules, work orders, reports.",
       "Bearer-token login plus a per-employee permission table that decides which tabs and report cards each person sees.",
@@ -249,9 +283,9 @@ export const EXPERIENCE = [
 
 /** The four cards under the about block on the home page. All from the CV. */
 export const STATS = [
-  { value: "3", label: "Hackathon awards", body: "Winner at Finnovate and Life Powered by Tech, Judge's Choice at Build with Gemma." },
+  { value: "4", label: "Hackathon awards", body: "Winner at Island Innovation, Life Powered by Tech and Finnovate, Judge's Choice at Build with Gemma." },
   { value: "2", label: "Internships", body: "A fleet system at CubeStone, then the attendance module at Imatic Technologies." },
-  { value: "10", label: "Projects here", body: "Products, client sites and hackathon builds, 2025 to now." },
+  { value: "15", label: "Projects here", body: "Products, client sites and hackathon builds, 2025 to now." },
   { value: "1.5s", label: "For a month of punches", body: "49 people and 13,487 punches, processed with no failures." },
 ];
 
@@ -272,14 +306,14 @@ export const SERVICES = [
   {
     title: "Databases",
     tone: "yellow",
-    body: "Where most of my bugs turn out to live. SQL Server, SAP HANA and SQLite, and the one-column fix that brought back one punch in six.",
-    stack: ["SQL Server", "SAP HANA", "Prisma", "SQLite"],
+    body: "Where most of my bugs turn out to live. SQL Server, Oracle, SAP HANA and SQLite, and the one-column fix that brought back one punch in six.",
+    stack: ["SQL Server", "Oracle", "SAP HANA", "SQLite"],
   },
   {
     title: "Mobile apps",
     tone: "green",
-    body: "The fleet manager's Expo app: dashboard analytics, maintenance scheduling and PDF export, with tabs gated per employee.",
-    stack: ["React Native", "Expo"],
+    body: "Selenya, a private cycle tracker rebuilt in Flutter, and the fleet manager's Expo app with maintenance scheduling and PDF export.",
+    stack: ["Flutter", "React Native", "Expo"],
   },
   {
     title: "AI that can be checked",
@@ -291,7 +325,7 @@ export const SERVICES = [
     title: "Infrastructure",
     tone: "lime",
     body: "Deployed under IIS for ITL, on Vercel for Black Reef, and a Fedora machine at home that I take apart more than I should.",
-    stack: ["Docker", "Azure", "IIS", "Linux", "GitHub Actions"],
+    stack: ["Docker", "IIS", "Linux", "GitHub Actions"],
   },
 ];
 
@@ -299,12 +333,12 @@ export const SERVICES = [
 export const FAQ = [
   {
     q: "When can you start?",
-    a: "July 2027, for a 12-month placement. It's the Year in Industry on my Kent degree.",
+    a: "July 2027, for a 12-month software engineering placement. It's the Year in Industry on my Computer Science degree at Kent.",
     tone: "pink",
   },
   {
     q: "Where are you based?",
-    a: "Canterbury, UK. Both internships were in Dar es Salaam, and Black Reef runs from Mauritius.",
+    a: "Canterbury, UK, and I can relocate for a placement. Black Reef runs from Mauritius, and both internships were in Dar es Salaam.",
     tone: "lime",
   },
   {

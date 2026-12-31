@@ -1521,7 +1521,7 @@ details[open] > summary .svc-x {
 /* Recognition: pinned notes. */
 .notes {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
   align-items: start;
 }
@@ -2618,6 +2618,92 @@ details[open] > summary .svc-x {
   }
   .demo-block > header {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Touch: how things react to a hand. Pointer values come from Tactile.tsx.
+   ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards lean towards the pointer... */
+  .pcard,
+  .portrait,
+  .gallery figure {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: rotate 0.45s var(--ease), translate 0.45s var(--ease), scale 0.2s var(--ease), transform 0.25s var(--ease), box-shadow 0.45s;
+  }
+
+  /* ...and catch the light where it is. */
+  .pcard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.38), transparent 60%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ease);
+  }
+
+  .pcard:hover::after {
+    opacity: 1;
+  }
+
+  /* Notes hang from their pin, so they turn around it. */
+  .note:has(> .pin) {
+    transform-origin: 20px 18px;
+  }
+
+  /* Neighbours in the dock rise with the one under the pointer. */
+  .dock-tile:has(+ .dock-tile:hover),
+  .dock-tile:hover + .dock-tile {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  /* Rows with a thick bottom edge press down into it. */
+  .svc:has(> summary:active),
+  .routes a:active {
+    translate: 0 3px;
+    scale: 1;
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--tone) 70%, #000 12%), var(--shadow);
+    transition-duration: 0.1s;
+  }
+
+  /* Rows open to their full height instead of jumping there. */
+  @supports (interpolate-size: allow-keywords) {
+    .svc,
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .svc::details-content,
+    .faq-item::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.2s var(--ease-in), content-visibility 0.2s allow-discrete;
+    }
+    .svc[open]::details-content,
+    .faq-item[open]::details-content {
+      height: auto;
+      transition: height 0.25s var(--ease), content-visibility 0.25s allow-discrete;
+    }
+  }
+
+  /* The hills move slower than the page. */
+  @supports (animation-timeline: view()) {
+    .band,
+    .foot-card {
+      view-timeline: --hills;
+    }
+    .band > .land,
+    .foot-card > .land {
+      animation: hills linear both;
+      animation-timeline: --hills;
+    }
+    @keyframes hills {
+      from { scale: 1.14; translate: 0 -6%; }
+      to { scale: 1.14; translate: 0 6%; }
+    }
   }
 }
 

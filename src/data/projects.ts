@@ -10,6 +10,8 @@ export type Category = (typeof CATEGORIES)[number];
 export type Project = {
   slug: string;
   name: string;
+  /** What it is in a few words. Page title and image alt text. */
+  tagline: string;
   kind: string;
   category: Category;
   role: string;
@@ -29,8 +31,34 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    slug: "sunny",
+    name: "Sunny Side Up",
+    tagline: "Rooftop solar calculator for Mauritius",
+    kind: "Hackathon build, web app",
+    category: "Hackathon",
+    role: "Code owner: database, API and the first map",
+    year: "2026",
+    award: "Winner, Island Innovation Challenge 2026",
+    stack: ["Oracle Autonomous Database", "PL/SQL", "Oracle Spatial", "ORDS", "APEX", "OCI Generative AI", "Leaflet"],
+    image: "/work/sunny.jpg",
+    icon: "/work/sunny/icon.png",
+    story: [
+      "Pick a house on a satellite map of Mauritius and see what solar panels would do for its electricity bill. It won the Island Innovation Challenge, a student hackathon run by Oracle Academy with Middlesex University Mauritius.",
+      "Google's Solar API doesn't cover Mauritius, so this works it out inside an Oracle database instead: which building was clicked, how big its roof is, what size of system fits the household, and the battery the grid operator now requires.",
+      "A Middlesex team of four entered and pitched it. I worked with them as code owner: I built the database, the API and the first version of the map.",
+    ],
+    points: [
+      "Loaded 75,025 OpenStreetMap building outlines into Oracle Spatial, so one click finds the roof and measures it.",
+      "The sizing, tariff bands and savings all live in PL/SQL, with a source recorded for the figures behind them.",
+      "Systems are sized to the household's own use, not to the biggest array the roof could hold, so the payback is one a family would actually see.",
+      "Questions in plain English become SQL through Select AI, run in a read-only schema that can't see the base tables.",
+      "An assistant answers questions about the national solar scheme and cites the page it used.",
+    ],
+  },
+  {
     slug: "travelio",
     name: "Travelio",
+    tagline: "Live bus tracker for Mauritius",
     kind: "Hackathon build, mobile app",
     category: "Hackathon",
     role: "Team lead, the whole backend",
@@ -63,6 +91,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "fraudlens",
     name: "FraudLens AI",
+    tagline: "Scam checker for Mauritius",
     kind: "Hackathon build",
     category: "Hackathon",
     role: "Team lead, backend and Chrome extension",
@@ -80,8 +109,34 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "techarena",
+    name: "Career Survival Agent",
+    tagline: "AI agent for Huawei Tech Arena UK 2026",
+    kind: "Hackathon build, AI agent",
+    category: "Hackathon",
+    role: "Team of two, agent skills and tooling",
+    year: "2026",
+    award: "5th of 10 finalists, Huawei Tech Arena UK 2026",
+    stack: ["Python", "JiuwenSwarm", "MCP", "DeepSeek", "Markdown skills"],
+    image: "/work/techarena.jpg",
+    illustration: true,
+    story: [
+      "An AI agent that has to survive a simulated 48-month career: stay healthy, get promoted, don't get fired. Rutvi Patel and I entered Huawei Tech Arena UK 2026 as PHP Security and finished 5th of 10 finalists, with the third-highest score in the expert review.",
+      "The agent runs on four skills written in plain Markdown, with no scripts. Each turn it reads the state, decides whether to recover, hold or push, acts, and leaves itself a short note so a lost context doesn't lose the plan.",
+      "The hard part was knowing whether a change had helped. The same skills could score 57 one run and 72 the next, so every paid run was logged and most of our clever ideas were dropped.",
+    ],
+    points: [
+      "Final score 77.15: 73.35 in the automated stage and 86.00 from the expert reviewers.",
+      "Plays through five MCP tools, on a model and framework fixed by the organisers.",
+      "Built the tools around it too: a run analyser, a watchdog for paid runs, and a rule-based bot for comparing plans without paying for a model.",
+      "The finding that mattered most: a promotion at the first review, in month 6, decided most runs.",
+    ],
+    links: [{ label: "Read the skills and run data", href: "https://github.com/kshitij406/php-career-survival" }],
+  },
+  {
     slug: "bluenet",
     name: "BlueNet: Ocean Watch",
+    tagline: "Illegal fishing detection for Mauritius",
     kind: "Hackathon build",
     category: "Hackathon",
     role: "Team lead, backend",
@@ -96,6 +151,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "blackreef",
     name: "Black Reef",
+    tagline: "Software studio in Mauritius",
     kind: "Company",
     category: "Company",
     role: "CEO and co-founder",
@@ -113,8 +169,38 @@ export const PROJECTS: Project[] = [
     links: [{ label: "teamblackreef.com", href: "https://www.teamblackreef.com" }],
   },
   {
+    slug: "selenya",
+    name: "Selenya",
+    tagline: "Private, open-source period tracker app",
+    kind: "Company product, mobile app",
+    category: "Company",
+    role: "Lead developer",
+    year: "2026 to now",
+    stack: ["Flutter", "Dart", "Drift", "Riverpod", "AES-256-GCM"],
+    image: "/work/selenya.jpg",
+    story: [
+      "A period and cycle tracker that keeps what you log on your phone. No account, and no server collecting your data.",
+      "It began as a fork of Lunara, an open-source app. I rebuilt it in Flutter for Android and iPhone, and checked the new prediction engine against recorded results from the original so that nobody's dates would shift in the move.",
+    ],
+    points: [
+      "Every record is encrypted with AES-256-GCM, with the key protected by the Android Keystore or the iOS Keychain.",
+      "Covers cycles, trying to conceive, pregnancy and perimenopause, and makes a summary to share with a doctor.",
+      "Open source under AGPL-3.0, the same licence as the project it was forked from.",
+      "Predictions are estimates for information only. It isn't a medical device, and it isn't contraception.",
+    ],
+    gallery: [
+      { src: "/work/selenya/summary.jpg", alt: "Selenya summary screen with the cycle ring and a Log period button" },
+      { src: "/work/selenya/calendar.jpg", alt: "Month calendar with logged, expected and possibly fertile days" },
+      { src: "/work/selenya/cycles.jpg", alt: "Average cycle length and a history of past cycles" },
+      { src: "/work/selenya/dark.jpg", alt: "The summary screen in dark mode" },
+      { src: "/work/selenya/privacy.jpg", alt: "Privacy settings, including a PIN lock" },
+    ],
+    links: [{ label: "Read the source", href: "https://github.com/team-blackreef/selenya" }],
+  },
+  {
     slug: "smarterp",
     name: "SmartERP Attendance",
+    tagline: "Next.js and SQL Server module",
     kind: "Internship, Imatic Technologies",
     category: "Internship",
     role: "Software developer intern",
@@ -135,8 +221,31 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "foi",
+    name: "FOI Request Tracker",
+    tagline: "Freedom of Information app in FastAPI",
+    kind: "Personal project",
+    category: "Personal",
+    role: "Solo, every line by hand",
+    year: "2026",
+    stack: ["Python", "FastAPI", "SQLite", "Pydantic", "Jinja2", "pytest"],
+    image: "/work/foi.jpg",
+    story: [
+      "UK public bodies have 20 working days to answer a Freedom of Information request. This logs each one, works out the legal deadline and flags the ones running late.",
+      "The deadline is the interesting part. A bank holiday in any part of the UK counts, so St Andrew's Day moves a due date in Kent. The date is worked out once and stored, because a legal deadline shouldn't move when the code changes.",
+    ],
+    points: [
+      "Raw SQL, no ORM. SQL stays in one file and HTTP in another.",
+      "A status change and its audit entry are saved in one transaction, so the history can't disagree with the request.",
+      "Moves that aren't allowed return a 409 with the ones that are.",
+      "36 tests, including requests that arrive on a weekend.",
+    ],
+    links: [{ label: "Read the Python code", href: "https://github.com/kshitij406/foi_request_tracker" }],
+  },
+  {
     slug: "sultan",
     name: "Sultan Mauritius",
+    tagline: "Bilingual online shop in Mauritius",
     kind: "Client work",
     category: "Client",
     role: "Built and launched",
@@ -150,8 +259,32 @@ export const PROJECTS: Project[] = [
     links: [{ label: "sultanmauritius.com", href: "https://sultanmauritius.com" }],
   },
   {
+    slug: "job-apply-kit",
+    name: "job-apply-kit",
+    tagline: "Claude Code plugin for placement applications",
+    kind: "Personal project, open source",
+    category: "Personal",
+    role: "Solo",
+    year: "2026",
+    stack: ["Python", "Claude Code", "Playwright"],
+    image: "/work/job-apply-kit.jpg",
+    illustration: true,
+    story: [
+      "A Claude Code plugin for students looking for a placement, an internship or a first job. It finds roles, tailors a CV using only facts you've given it, helps with the forms and keeps track of every application.",
+      "You choose how much it may do. It starts on research only, where it reads and writes and you apply yourself.",
+    ],
+    points: [
+      "Three tiers: research, assist and autopilot. The tier is a hard ceiling, whatever the other settings say.",
+      "On the middle tier it fills in the form, then stops at the review page. You press submit.",
+      "It never takes an assessment, a coding test or a video interview for you.",
+      "Your details stay in a folder on your own machine, apart from the plugin.",
+    ],
+    links: [{ label: "Install it from GitHub", href: "https://github.com/kshitij406/job-apply-kit" }],
+  },
+  {
     slug: "tcp",
     name: "TCP chat server",
+    tagline: "Concurrency in Go",
     kind: "Personal project",
     category: "Personal",
     role: "Solo",
@@ -168,6 +301,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "country",
     name: "Country Materials",
+    tagline: "Corporate website in Tanzania",
     kind: "Client work",
     category: "Client",
     role: "Built and launched",
@@ -183,15 +317,16 @@ export const PROJECTS: Project[] = [
   {
     slug: "fleet",
     name: "Fleet Manager",
+    tagline: "Fleet management app in React Native and C#",
     kind: "Internship, CubeStone Consulting",
     category: "Internship",
-    role: "Software developer intern, solo build",
+    role: "Software developer intern",
     year: "2026",
     stack: ["C#", "Dapper", "SAP HANA", "React Native", "Expo"],
     image: "/work/fleet.jpg",
     illustration: true,
     story: [
-      "My first codebase with somebody else's money on it. I built a fleet management system on my own: around 40 endpoints in C# with Dapper against SAP HANA, the schema behind them, and the React Native app on top.",
+      "My first codebase with somebody else's money on it. A fleet management system: I worked on the existing C# API, around 40 endpoints with Dapper against SAP HANA, then built the React Native app on top.",
     ],
     points: [
       "Assets, drivers, fuel logs, service schedules, work orders, reports.",
@@ -206,6 +341,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "platformer",
     name: "Platformer",
+    tagline: "2D browser game made in Godot",
     kind: "Personal project, game",
     category: "Personal",
     role: "Solo",

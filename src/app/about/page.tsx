@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
 import Journey from "@/components/Journey";
+import JsonLd from "@/components/JsonLd";
+import { PERSON_ID, SITE, pageMeta } from "@/lib/seo";
 import { EDUCATION, LANGUAGES, LINKS, OFF_CLOCK, PROFILE, RECOGNITION, SKILLS } from "@/data/content";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = pageMeta({
+  path: "/about",
+  title: "Computer Science student at the University of Kent",
+  description:
+    "Second-year Computer Science student at the University of Kent, previously at Middlesex University Mauritius, looking for a UK placement from July 2027.",
+});
 
 const EXPERIENCE = [
   ["CEO and co-founder", "Black Reef", "2026 to now"],
@@ -15,6 +22,7 @@ const EXPERIENCE = [
 export default function About() {
   return (
     <main className="page">
+      <JsonLd data={{ "@type": "ProfilePage", url: `${SITE}/about`, mainEntity: { "@id": PERSON_ID } }} />
       <div className="about">
         <PageHead tag="About" tone="blue" title={<>From the Tanzanian coast to Kent</>}>
           <p>
