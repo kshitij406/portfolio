@@ -25,7 +25,7 @@ export default function Header() {
     <header className={`head${path === "/" ? " head-over" : ""}`}>
       <Link href="/contact" className="glass status">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/portrait.jpg" alt="" width="36" height="36" className="glass-thumb" />
+        <img src="/portrait-160.webp" alt="" width="36" height="36" className="glass-thumb" />
         <span className="glass-text">
           <span className="glass-meta status-live">Placement from July 2027</span>
           <span className="glass-title">Kshitij Jha</span>

@@ -109,6 +109,18 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
+		<script>
+// The engine is 38 MB and the host caps files at 25 MB, so it ships gzipped
+// and is unpacked here.
+const plainFetch = window.fetch;
+window.fetch = async (input, init) => {
+	const url = String(input.url || input);
+	if (!url.endsWith('.wasm')) return plainFetch(input, init);
+	const res = await plainFetch(url + '.gz', init);
+	if (!res.ok) return res;
+	return new Response(res.body.pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': 'application/wasm' } });
+};
+		</script>
 		<script src="Platformer.js"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"Platformer","experimentalVK":false,"fileSizes":{"Platformer.pck":1775260,"Platformer.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};

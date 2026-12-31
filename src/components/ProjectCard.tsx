@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Cover from "@/components/Cover";
 import type { Project } from "@/data/projects";
 
 // Alternating lean, so a grid of cards looks dealt rather than tiled.
@@ -23,8 +24,7 @@ export default function ProjectCard({ p, i }: { p: Project; i: number }) {
         <i />
       </span>
       <span className="pcard-img">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={p.image} alt={p.tagline} loading="lazy" decoding="async" />
+        <Cover src={p.image} alt={p.tagline} sizes="(max-width: 600px) 266px, (max-width: 960px) 45vw, 400px" />
       </span>
       <span className="pcard-foot">
         <span className="pcard-name">{p.name}</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
+import Spoons from "@/components/Spoons";
 import Journey from "@/components/Journey";
 import JsonLd from "@/components/JsonLd";
 import { PERSON_ID, SITE, pageMeta } from "@/lib/seo";
@@ -36,7 +37,7 @@ export default function About() {
         </PageHead>
         <figure className="portrait">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/portrait.jpg" alt="Kshitij Jha in a dark suit, against a plain grey wall" />
+          <img src="/portrait-720.webp" width="720" height="720" alt="Kshitij Jha in a dark suit, against a plain grey wall" />
         </figure>
       </div>
 
@@ -132,6 +133,7 @@ export default function About() {
       <div className="about-journey">
         <Journey />
       </div>
+      <Spoons />
       <Footer />
     </main>
   );

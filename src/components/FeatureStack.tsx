@@ -145,7 +145,7 @@ export default function FeatureStack() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.icon ?? p.image} alt="" className="notif-icon" draggable={false} />
+            <img src={p.icon ?? p.image.replace(/\.jpg$/, "-800.webp")} alt="" className="notif-icon" draggable={false} />
             <span className="notif-text">
               <span className="notif-top">
                 <span className="notif-title">{p.name}</span>

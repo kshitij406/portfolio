@@ -1,3 +1,4 @@
+import Cover from "@/components/Cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -159,16 +160,14 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <span className="label">Next project</span>
               <span>{next.name}</span>
               <figure>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={next.image} alt="" loading="lazy" />
+                <Cover src={next.image} alt="" sizes="200px" />
               </figure>
             </Link>
           </aside>
 
           <div className="proj-media">
             <figure>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={`${p.name}: ${p.tagline}`} />
+              <Cover src={p.image} alt={`${p.name}: ${p.tagline}`} sizes="(max-width: 600px) 266px, (max-width: 860px) 92vw, 760px" eager />
               {p.illustration && <figcaption>Illustration, drawn for this page.</figcaption>}
             </figure>
             {p.points && (
