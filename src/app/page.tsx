@@ -48,6 +48,14 @@ export default function Home() {
           <br />
           CEO and co-founder of Black Reef.
         </p>
+        <div className="hero-cta">
+          <Link href="/work" className="btn btn-light">
+            See my projects
+          </Link>
+          <a href="/Kshitij_Jha_CV.pdf" target="_blank" rel="noreferrer" className="btn btn-light">
+            Open my CV
+          </a>
+        </div>
 
         <FeatureStack />
       </section>

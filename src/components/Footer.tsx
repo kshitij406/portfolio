@@ -6,7 +6,7 @@ import { ELSEWHERE, ICONS } from "@/components/social";
 import { PROFILE } from "@/data/content";
 
 const NAV = [
-  ["Work", "/work"],
+  ["Projects", "/work"],
   ["Experience", "/experience"],
   ["About", "/about"],
   ["Contact", "/contact"],

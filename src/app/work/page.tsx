@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function Work() {
   return (
     <main className="page">
-      <PageHead tag="Work" tone="yellow" title={<>Fifteen projects, start to finish</>}>
+      <PageHead tag="Projects" tone="yellow" title={<>Fifteen projects, start to finish</>}>
         <p>Products, client sites and hackathon builds, 2025 to now. Each one opens into the story and, where there is one, a demo you can use.</p>
       </PageHead>
 

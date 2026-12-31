@@ -793,6 +793,78 @@ button {
   }
 }
 
+/* Not here yet. */
+.notif.waiting {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: none;
+}
+
+/* What you can do with the stack, in words. Touch and mouse differ. */
+.fstack-hint {
+  position: absolute;
+  right: 4px;
+  left: 4px;
+  bottom: calc(100% + 2px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.fstack-hint[data-on] {
+  opacity: 1;
+}
+
+.fstack-hint:not([data-on]) {
+  pointer-events: none;
+}
+
+.fstack-hint button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(246, 246, 246, 0.85);
+  color: #111;
+  font-size: 0.78rem;
+  text-shadow: none;
+  transition: transform 0.2s var(--ease);
+}
+
+.fstack-hint button:active {
+  transform: scale(0.97);
+}
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fstack-hint {
+    justify-content: center;
+  }
+  .hint-touch {
+    display: inline;
+  }
+  .hint-mouse {
+    display: none;
+  }
+  /* Once everything has arrived, the top card shows which way it goes. */
+  .fstack[data-nudge]:not([data-open]) .notif[data-depth="0"]:not(.arrive) {
+    animation: nudge 1s var(--ease-in-out) 0.5s 2;
+  }
+}
+
+@keyframes nudge {
+  40% { translate: -36px 0; }
+  70%, 100% { translate: 0 0; }
+}
+
 /* Swiped away: it keeps going in the direction you threw it. */
 .notif.fling-r,
 .notif.fling-l {
@@ -905,7 +977,7 @@ button {
   gap: 8px;
   padding: 8px;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.72);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 12px 32px -10px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -925,50 +997,35 @@ button {
   transform-origin: bottom center;
 }
 
-.dock-tile:hover {
+.dock-item:hover .dock-tile {
   transform: translateY(-6px) scale(1.12);
 }
 
-.dock-tile:active {
+.dock-item:active .dock-tile {
   transform: translateY(-6px) scale(1.08);
   transition-duration: 0.1s;
 }
 
-/* The current page wears a dot under its tile. */
-.dock-tile[aria-current="page"]::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ink);
+.dock-item {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
 }
 
-.dock-tip {
-  position: absolute;
-  bottom: calc(100% + 12px);
-  padding: 5px 10px;
-  border-radius: 8px;
+.dock-name {
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.dock-item[aria-current="page"] .dock-name {
   background: var(--ink);
   color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  scale: 0.95;
-  translate: 0 4px;
-  transform-origin: bottom center;
-  transition: opacity 0.12s var(--ease-in), scale 0.12s var(--ease-in), translate 0.12s var(--ease-in);
-}
-
-.dock-tile:hover .dock-tip,
-.dock-tile:focus-visible .dock-tip {
-  opacity: 1;
-  scale: 1;
-  translate: 0 0;
-  transition: opacity 0.15s var(--ease), scale 0.15s var(--ease), translate 0.15s var(--ease);
 }
 
 .dock .glyph {
@@ -1040,7 +1097,7 @@ button {
 .hero-tag {
   position: absolute !important;
   left: var(--gutter);
-  bottom: 128px;
+  bottom: 184px;
   max-width: 24ch;
   font-size: 1rem;
   font-weight: 600;
@@ -1058,6 +1115,19 @@ button {
   background: currentColor;
 }
 
+.hero-cta {
+  position: absolute !important;
+  left: var(--gutter);
+  bottom: 118px;
+  display: flex;
+  gap: 8px;
+}
+
+.hero-cta .btn {
+  padding: 0.8em 1.25em;
+  white-space: nowrap;
+}
+
 /* Phones: the hero is a symmetric column, not a stage. Status card,
    notification stack and dock share one width (the page gutter on both
    sides); the headline and tagline are centred between them. A screen
@@ -1069,7 +1139,7 @@ button {
     flex-direction: column;
     align-items: stretch;
     min-height: 100svh;
-    padding: 96px var(--gutter) calc(92px + env(safe-area-inset-bottom));
+    padding: 96px var(--gutter) calc(106px + env(safe-area-inset-bottom));
     text-align: center;
   }
   /* Headline and tagline travel together as one centred block. */
@@ -1088,14 +1158,19 @@ button {
   .hs-b,
   .hs-c { display: none; }
   .hero-tag,
+  .hero-cta,
   .fstack {
     position: relative !important;
     inset: auto;
   }
   .hero-tag {
-    margin: 1.25rem 0 auto;
+    margin: 1rem 0 0;
     max-width: none;
     font-size: 0.95rem;
+  }
+  .hero-cta {
+    justify-content: center;
+    margin: 1rem 0 auto;
   }
   .notif {
     text-align: left;
@@ -1108,21 +1183,50 @@ button {
     max-width: none;
     flex: none;
     /* Room for the two cards peeking out underneath, clear of the dock. */
-    margin: 1.25rem 0 34px;
+    margin: 2.75rem 0 34px;
   }
 }
 
-/* Very short screens: the tagline goes (the About section says the same
-   just below), so the stack still clears the dock. */
-@media (max-width: 860px) and (max-height: 600px) {
+/* The open list covers the words on a phone, so they step aside. */
+@media (max-width: 860px) {
+  .hero-h,
+  .hero-tag,
+  .hero-cta {
+    transition: opacity 0.25s var(--ease);
+  }
+  .hero:has(.fstack[data-open]) :is(.hero-h, .hero-tag, .hero-cta) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Short screens (a phone with its browser bars showing): everything
+   tightens so the stack still clears the dock. */
+@media (max-width: 860px) and (max-height: 720px) {
+  .hero-h {
+    font-size: min(12vw, 5.7svh, 4.6rem);
+  }
+  .hero-tag {
+    margin-top: 0.75rem;
+  }
+  .hero-cta {
+    margin-top: 0.75rem;
+  }
+  .hero-cta .btn {
+    min-height: 44px;
+    padding-block: 0;
+  }
+  .fstack {
+    margin-top: 2.4rem;
+  }
+}
+
+/* Shorter still: the tagline goes. The About section says the same just below. */
+@media (max-width: 860px) and (max-height: 650px) {
   .hero-tag {
     display: none;
   }
-  .hero-h {
-    margin-bottom: auto;
-  }
 }
-
 
 /* ------------------------------------------------------------------
    Home: sections
@@ -2723,8 +2827,8 @@ details[open] > summary .svc-x {
   }
 
   /* Neighbours in the dock rise with the one under the pointer. */
-  .dock-tile:has(+ .dock-tile:hover),
-  .dock-tile:hover + .dock-tile {
+  .dock-item:has(+ .dock-item:hover) .dock-tile,
+  .dock-item:hover + .dock-item .dock-tile {
     transform: translateY(-3px) scale(1.05);
   }
 
@@ -2990,12 +3094,17 @@ body {
     justify-content: space-between;
     border-radius: 26px;
   }
-  .dock-tile {
+  .dock-item {
     flex: 1;
-    max-width: 64px;
-    width: auto;
-    aspect-ratio: 1;
-    height: auto;
+    min-width: 0;
+  }
+  .dock-tile {
+    width: 50px;
+    height: 50px;
+  }
+  .dock-name {
+    padding-inline: 5px;
+    font-size: 0.68rem;
   }
 
   /* Tighter sections. */
