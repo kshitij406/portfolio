@@ -11,7 +11,7 @@ import { PROJECTS } from "@/data/projects";
 
 
 // Where each recognition note is pinned, and how it leans.
-const NOTE_TILT = [-4, 3, -2, 4, -3, 2, -2];
+const NOTE_TILT = [-4, 3, -2, 4, -3, 2, -2, 3];
 
 // The big icon for each service row, in SERVICES order.
 const SERVICE_ICON: GlyphName[] = ["server", "browser", "database", "phone", "spark", "cloud"];
@@ -167,9 +167,9 @@ export default function Home() {
             <Sticker tone="lime" tilt={-8} className="sec-tag">
               Recognition
             </Sticker>
-            Five hackathons,
+            Six hackathons,
             <br />
-            four awards
+            five awards
           </h2>
         </div>
         <ul className="notes rv-list">

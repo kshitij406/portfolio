@@ -102,6 +102,11 @@ export const RECOGNITION = [
     detail: "August 2026. Team lead of five. Built BlueNet: Ocean Watch.",
   },
   {
+    title: "Game of Code 2026",
+    result: "2nd Place",
+    detail: "June 2026. 12 hours, 54 teams. Team lead of four. Built Towards Recovery, a private first check for addiction that a counsellor reviews.",
+  },
+  {
     title: "Middlesex Speed Coding",
     result: "1st Runner-Up",
     detail: "April 2026. 13 locked problems in Python, each answer opening the next. Nobody got past 6. We got 6.",
@@ -283,7 +288,7 @@ export const EXPERIENCE = [
 
 /** The four cards under the about block on the home page. All from the CV. */
 export const STATS = [
-  { value: "4", label: "Hackathon awards", body: "Winner at Island Innovation, Life Powered by Tech and Finnovate, Judge's Choice at Build with Gemma." },
+  { value: "5", label: "Hackathon awards", body: "Winner at Island Innovation, Life Powered by Tech and Finnovate, 2nd at Game of Code, Judge's Choice at Build with Gemma." },
   { value: "2", label: "Internships", body: "A fleet system at CubeStone, then the attendance module at Imatic Technologies." },
   { value: "15", label: "Projects here", body: "Products, client sites and hackathon builds, 2025 to now." },
   { value: "1.5s", label: "For a month of punches", body: "49 people and 13,487 punches, processed with no failures." },
