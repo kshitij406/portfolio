@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         destination: "https://kshitijj.me/:path*",
         permanent: true,
       },
+      // Cloudflare passes the visitor's scheme along; plain http used to serve a second copy too.
+      {
+        source: "/:path*",
+        has: [
+          { type: "host", value: "kshitijj.me" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
+        destination: "https://kshitijj.me/:path*",
+        permanent: true,
+      },
     ];
   },
 };
